@@ -38,11 +38,12 @@ def get_chroma_client() -> chromadb.Client:
         persist_dir=settings.chroma_persist_dir
     )
     
-    return chromadb.Client(ChromaSettings(
-        chroma_db_impl="duckdb+parquet",
-        persist_directory=settings.chroma_persist_dir,
-        anonymized_telemetry=False
-    ))
+    import chromadb
+
+def get_chroma_client():
+    return chromadb.PersistentClient(
+        path="/app/data/chroma"
+    )
 
 
 @lru_cache
